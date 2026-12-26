@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "careeros-tools"
+version = "0.1.0"
+description = "CareerOS email scanning add-ons for job description screenshot intake and tracking."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-api-python-client>=2,<3",
+    "google-auth>=2,<3",
+    "google-auth-oauthlib>=1,<2",
+    "pydantic-settings>=2,<3",
+]
+
+[project.scripts]
+careeros-jd-intake = "careeros_tools.jd_screenshot_intake:main"
+careeros-ocr = "careeros_tools.ocr:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/careeros_tools"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11",
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+packages = ["careeros_tools"]
+ignore_missing_imports = true
